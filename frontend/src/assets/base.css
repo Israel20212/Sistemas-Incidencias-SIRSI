@@ -1,0 +1,577 @@
+/* Main Brand Colors */
+:root {
+    /* Official Institutional Palette */
+    --primary-color: #9D2449;
+    /* Guinda Oficial */
+    --primary-dark: #691C32;
+    /* Guinda Oscuro (Footer/Bg) */
+    --secondary-color: #BC955C;
+    /* Dorado Oficial */
+    --accent-color: #285C4D;
+    /* Green (Auxiliary) */
+
+    /* UI & Interaction Colors */
+    --blue-action: #2563eb;
+    --hover-color: #5c1e37;
+    --border-color: #e0e0e0;
+
+    /* Text & Backgrounds */
+    --text-color: #333333;
+    --text-light: #ffffff;
+    --text-gray: #6b7280;
+    --bg-white: #ffffff;
+    --bg-light-gray: #f5f6f8;
+    --bg-breadcrumb: #f8f9fa;
+
+    /* Hardcoded Colors */
+    --footer-address-bg: rgb(106, 27, 49);
+    --btn-maroon-base: #6a1c1d;
+    --footer-copyright-bg: #cccccc;
+}
+
+/* CSS Reset & Defaults */
+*,
+::before,
+::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    margin: 0;
+    width: 100%;
+    overflow-x: hidden;
+    color: var(--text-color);
+    background-color: var(--bg-light-gray);
+    /* Default to light gray for dashboard feel */
+    font-family: 'Inter', sans-serif;
+}
+
+/* --- UTILITY CLASSES (Mini-Framework) --- */
+
+/* Layout & Flexbox */
+.flex {
+    display: flex;
+}
+
+.flex-col {
+    flex-direction: column;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.justify-end {
+    justify-content: flex-end;
+}
+
+.flex-grow {
+    flex-grow: 1;
+}
+
+.hidden {
+    display: none;
+}
+
+.block {
+    display: block;
+}
+
+.inline-block {
+    display: inline-block;
+}
+
+.w-full {
+    width: 100%;
+}
+
+.h-full {
+    height: 100%;
+}
+
+.h-screen {
+    height: 100vh;
+}
+
+.min-h-screen {
+    min-height: 100vh;
+}
+
+.fixed {
+    position: fixed;
+}
+
+.absolute {
+    position: absolute;
+}
+
+.relative {
+    position: relative;
+}
+
+.inset-0 {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+}
+
+.z-10 {
+    z-index: 10;
+}
+
+.z-50 {
+    z-index: 50;
+}
+
+.overflow-hidden {
+    overflow: hidden;
+}
+
+.overflow-y-auto {
+    overflow-y: auto;
+}
+
+/* Spacing (Padding/Margin) */
+.p-4 {
+    padding: 1rem;
+}
+
+.p-6 {
+    padding: 1.5rem;
+}
+
+.px-3 {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+}
+
+.px-4 {
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+.px-5 {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+}
+
+.py-2 {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.py-3 {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+}
+
+.py-5 {
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+}
+
+.pt-4 {
+    padding-top: 1rem;
+}
+
+.pb-4 {
+    padding-bottom: 1rem;
+}
+
+.pb-20 {
+    padding-bottom: 5rem;
+}
+
+.m-4 {
+    margin: 1rem;
+}
+
+.mb-2 {
+    margin-bottom: 0.5rem;
+}
+
+.mb-4 {
+    margin-bottom: 1rem;
+}
+
+.mb-6 {
+    margin-bottom: 1.5rem;
+}
+
+.mt-4 {
+    margin-top: 1rem;
+}
+
+.mr-2 {
+    margin-right: 0.5rem;
+}
+
+.mr-3 {
+    margin-right: 0.75rem;
+}
+
+.space-x-3>*+* {
+    margin-left: 0.75rem;
+}
+
+/* Typography */
+.text-xs {
+    font-size: 0.75rem;
+}
+
+.text-sm {
+    font-size: 0.875rem;
+}
+
+.text-base {
+    font-size: 1rem;
+}
+
+.text-lg {
+    font-size: 1.125rem;
+}
+
+.text-xl {
+    font-size: 1.25rem;
+}
+
+.text-2xl {
+    font-size: 1.5rem;
+}
+
+.text-3xl {
+    font-size: 1.875rem;
+}
+
+.font-normal {
+    font-weight: 400;
+}
+
+.font-medium {
+    font-weight: 500;
+}
+
+.font-semibold {
+    font-weight: 600;
+}
+
+.font-bold {
+    font-weight: 700;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.uppercase {
+    text-transform: uppercase;
+}
+
+.tracking-wider {
+    letter-spacing: 0.05em;
+}
+
+.leading-normal {
+    line-height: 1.5;
+}
+
+/* Colors */
+.text-white {
+    color: white;
+}
+
+.text-gray-500 {
+    color: #6b7280;
+}
+
+.text-gray-600 {
+    color: #4b5563;
+}
+
+.text-gray-700 {
+    color: #374151;
+}
+
+.text-gray-800 {
+    color: #1f2937;
+}
+
+.text-gray-900 {
+    color: #111827;
+}
+
+.text-red-500 {
+    color: #ef4444;
+}
+
+.text-red-600 {
+    color: #dc2626;
+}
+
+.text-blue-600 {
+    color: #2563eb;
+}
+
+.text-primary {
+    color: var(--primary-color);
+}
+
+.bg-white {
+    background-color: white;
+}
+
+.bg-gray-100 {
+    background-color: #f3f4f6;
+}
+
+.bg-gray-300 {
+    background-color: #d1d5db;
+}
+
+.bg-gray-500 {
+    background-color: #6b7280;
+}
+
+.bg-primary {
+    background-color: var(--primary-color);
+}
+
+.bg-primary-dark {
+    background-color: var(--primary-dark);
+}
+
+.bg-transparent {
+    background-color: transparent;
+}
+
+/* Hover States */
+.hover\:text-blue-900:hover {
+    color: #1e3a8a;
+}
+
+.hover\:text-red-900:hover {
+    color: #7f1d1d;
+}
+
+.hover\:bg-gray-400:hover {
+    background-color: #9ca3af;
+}
+
+.hover\:bg-primary-dark:hover {
+    background-color: var(--primary-dark);
+}
+
+/* Borders & Rounded */
+.border {
+    border-width: 1px;
+    border-style: solid;
+    border-color: #e5e7eb;
+}
+
+.border-b {
+    border-bottom-width: 1px;
+    border-style: solid;
+    border-color: #e5e7eb;
+}
+
+.border-b-2 {
+    border-bottom-width: 2px;
+}
+
+.border-gray-200 {
+    border-color: #e5e7eb;
+}
+
+.rounded {
+    border-radius: 0.25rem;
+}
+
+.rounded-md {
+    border-radius: 0.375rem;
+}
+
+.rounded-lg {
+    border-radius: 0.5rem;
+}
+
+.rounded-full {
+    border-radius: 9999px;
+}
+
+/* Sizing */
+.w-5 {
+    width: 1.25rem;
+}
+
+.h-5 {
+    height: 1.25rem;
+}
+
+.h-screen {
+    height: 100vh;
+}
+
+.max-w-lg {
+    max-width: 32rem;
+}
+
+.min-w-full {
+    min-width: 100%;
+}
+
+.min-w-\[100px\] {
+    min-width: 100px;
+}
+
+/* Effects */
+.shadow {
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+.shadow-lg {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.bg-opacity-75 {
+    background-color: rgba(107, 114, 128, 0.75);
+}
+
+.transition {
+    transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+    transition-duration: 150ms;
+}
+
+.transform {
+    transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.hover\:-translate-y-1:hover {
+    transform: translateY(-0.25rem);
+}
+
+/* Components */
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    border: none;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    border-radius: 0.25rem;
+    font-weight: bold;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+}
+
+/* Tables */
+table {
+    border-collapse: collapse;
+}
+
+th {
+    text-align: left;
+}
+
+/* Badges specifically for UserListView role badges */
+.bg-purple-100 {
+    background-color: #f3e8ff;
+}
+
+.text-purple-800 {
+    color: #6b21a8;
+}
+
+.bg-yellow-100 {
+    background-color: #fef9c3;
+}
+
+.text-yellow-800 {
+    color: #854d0e;
+}
+
+.bg-green-100 {
+    background-color: #dcfce7;
+}
+
+.text-green-800 {
+    color: #166534;
+}
+
+/* Status Tags Global Styles */
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1;
+}
+
+.status-reported {
+    background-color: #fca5a5;
+    color: #7f1d1d;
+}
+
+.status-attention {
+    background-color: #fef08a;
+    color: #713f12;
+}
+
+.status-resolved {
+    background-color: #86efac;
+    color: #14532d;
+}
+
+.status-closed {
+    background-color: #1f2937;
+    color: white;
+}
+
+.status-default {
+    background-color: #e5e7eb;
+    color: #1f2937;
+}
+
+/* Priority Tags Global Styles */
+.priority-high {
+    background-color: #fecaca;
+    color: #991b1b;
+}
+
+.priority-normal {
+    background-color: #bfdbfe;
+    color: #1e40af;
+}
+
+.priority-low {
+    background-color: #e5e7eb;
+    color: #1f2937;
+    /* Asumiendo gris para baja si no estaba definido */
+}
+
+.priority-critical {
+    background-color: #7f1d1d;
+    color: white;
+}

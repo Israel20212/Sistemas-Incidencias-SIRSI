@@ -1,0 +1,114 @@
+{
+    "info": {
+        "_postman_id": "sirsi-collection-id",
+        "name": "SIRSI API v1",
+        "description": "Colección de pruebas para el Sistema de Incidencias SIRSI.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Auth",
+            "item": [
+                {
+                    "name": "Login (Admin)",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"email\": \"admin@sirsi.com\",\n    \"password\": \"123456\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/auth/login",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "auth",
+                                "login"
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Incidents",
+            "item": [
+                {
+                    "name": "Get All Incidents",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "x-access-token",
+                                "value": "{{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/incidents",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "incidents"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Create Incident",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "x-access-token",
+                                "value": "{{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"title\": \"Prueba desde Postman\",\n    \"description\": \"Probando la creación de incidencias via API.\",\n    \"category_id\": 1,\n    \"department_id\": 1,\n    \"priority\": \"Alta\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/incidents",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "incidents"
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:3000/api",
+            "type": "string"
+        },
+        {
+            "key": "token",
+            "value": "PASTE_TOKEN_HERE",
+            "type": "string"
+        }
+    ]
+}

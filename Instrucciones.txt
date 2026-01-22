@@ -1,0 +1,45 @@
+
+Usuarios:
+
+
+1. Administrador (Control Total)
+
+Correo: admin@sirsi.com
+
+Contraseña: 123456
+
+Permiso: Acceso total a todas las incidencias, áreas y categorías.
+
+2. Usuario Estándar (Acceso Limitado)
+
+Correo: usuario@sirsi.com
+
+Contraseña: 123456
+
+Permiso: Solo ve sus propias incidencias y no puede modificar catálogos.
+
+
+Credenciales Creadas:
+
+Usuario: super@sirsi.com
+Contraseña: 123456
+
+------ Iniciar Proyecto -----
+
+Servidor
+
+cd C:\Users\XxSta\OneDrive\Desktop\Maquetado-SIRSI\backend
+
+node server.js
+
+Frontend
+
+cd C:\Users\XxSta\OneDrive\Desktop\Maquetado-SIRSI\frontend
+
+npm run dev 
+
+
+
+__________________BUGS_________________
+
+Es un problema común: cuando el servidor (Node.js) captura un error que no está controlado (como ese fallo al cargar usuarios), el proceso se detiene o "crashea" para proteger el sistema, y tienes que reiniciarlo manualmente.
