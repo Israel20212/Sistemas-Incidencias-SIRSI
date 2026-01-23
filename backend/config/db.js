@@ -8,6 +8,7 @@ dotenv.config({ path: path.resolve(__dirname, '../.env') });
 // Create a connection pool
 const pool = mysql.createPool({
     host: process.env.DB_HOST || "localhost",
+    port: process.env.DB_PORT || 3306, // Importante para Aiven (usa puertos altos)
     user: process.env.DB_USER || "root",
     password: process.env.DB_PASSWORD || "",
     database: process.env.DB_NAME || "sirsi_db",
