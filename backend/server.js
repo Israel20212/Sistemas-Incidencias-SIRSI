@@ -5,13 +5,52 @@ const dotenv = require('dotenv'); // Manejo de variables de entorno
 
 const helmet = require('helmet'); // Protección de cabeceras HTTP
 const rateLimit = require('express-rate-limit'); // Protección contra fuerza bruta
+const https = require('https');
+const fs = require('fs');
+const path = require('path');
 
 dotenv.config();
 
 const app = express();
 const port = process.env.PORT || 3000; // Render asigna un puerto dinámico
 
-// ...
+// 1. Cabeceras de Seguridad
+app.use(helmet());
+
+// 2. Límite de Peticiones (Rate Limiting)
+const limiter = rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutos
+    max: 100, // Límite de 100 peticiones por IP cada 15 minutos
+    message: "Demasiadas peticiones desde esta IP, por favor intente nuevamente en 15 minutos."
+});
+app.use(limiter);
+
+// 3. CORS Estricto (Configurado para Producción)
+// Permitimos acceso desde cualquier lugar para asegurar que Netlify conecte sin problemas.
+app.use(cors());
+
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({ extended: true }));
+
+// Ruta simple de prueba para verificar estado del servidor
+app.get('/', (req, res) => {
+    res.json({
+        status: 'online',
+        message: 'Bienvenido a la API de SIRSI (Producción).',
+        timestamp: new Date()
+    });
+});
+
+// Registrar Rutas de la API
+require('./routes/incident.routes')(app);     // Rutas de Incidencias
+require('./routes/auth.routes')(app);         // Rutas de Autenticación (Login)
+require('./routes/observation.routes')(app);  // Rutas de Observaciones/Seguimiento
+require('./routes/department.routes')(app);   // Rutas de Departamentos/Áreas
+require('./routes/category.routes')(app);     // Rutas de Categorías
+require('./routes/user.routes')(app);         // Rutas de Gestión de Usuarios (SuperUser)
+require('./routes/report.routes')(app);       // Rutas de Reportes (CSV/PDF)
+require('./routes/maintenance.routes')(app);  // Rutas de Mantenimiento (Reset)
+require('./routes/audit.routes')(app);        // Rutas de Auditoría (Logs)
 
 // Iniciar el Servidor
 // En Render (Producción), usamos HTTP normal porque Render se encarga del HTTPS por fuera.
