@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // Crear instancia de Axios con configuración base
 const api = axios.create({
-    baseURL: 'https://localhost:3000/api', // Dirección del servidor backend (HTTPS)
+    baseURL: 'https://sistemas-incidencias-sirsi.onrender.com/api', // Servidor en Producción (Render)
     headers: {
         'Content-Type': 'application/json' // Formato de datos estándar
     }
