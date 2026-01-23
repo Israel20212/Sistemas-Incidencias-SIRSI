@@ -11,10 +11,15 @@ const pool = mysql.createPool({
     user: process.env.DB_USER || "root",
     password: process.env.DB_PASSWORD || "",
     database: process.env.DB_NAME || "sirsi_db",
+    ssl: {
+        rejectUnauthorized: false // Necesario para Aiven y conexiones cifradas
+    },
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0
 });
+
+console.log(`Intentando conectar a DB en: ${process.env.DB_HOST || "localhost"}`);
 
 console.log("Connecting to MySQL Database...");
 
