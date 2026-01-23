@@ -1,0 +1,215 @@
+{
+    "info": {
+        "_postman_id": "sirsi-collection-es-v2",
+        "name": "SIRSI API Producción (Español Final)",
+        "description": "Colección de pruebas OFICIAL. Incluye scripts corregidos para capturar tokens automáticamente.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "1. Autenticación",
+            "item": [
+                {
+                    "name": "1. Iniciar Sesión (Login)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var jsonData = pm.response.json();",
+                                    "// Intentar encontrar el token en data.accessToken o en la raíz",
+                                    "var token = jsonData.data ? jsonData.data.accessToken : jsonData.accessToken;",
+                                    "",
+                                    "if (token) {",
+                                    "    pm.collectionVariables.set(\"token\", token);",
+                                    "    console.log(\"✅ Token guardado exitosamente: \" + token);",
+                                    "} else {",
+                                    "    console.error(\"❌ No se encontró el token en la respuesta\");",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"email\": \"admin@sirsi.com\",\n    \"password\": \"123456\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/auth/login",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "auth",
+                                "login"
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "2. Incidencias (Pruebas CRUD)",
+            "item": [
+                {
+                    "name": "2. Listar Incidencias (GET)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "x-access-token",
+                                "value": "{{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/incidents",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "incidents"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "3. Crear Incidencia (POST)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var jsonData = pm.response.json();",
+                                    "// Intentar encontrar ID en data.id o raíz.id",
+                                    "// Nota: Incident.create devuelve 'res.send(data)' directo según el controlador actual",
+                                    "var id = jsonData.id || (jsonData.data && jsonData.data.id);",
+                                    "",
+                                    "if (id) {",
+                                    "    pm.collectionVariables.set(\"incident_id\", id);",
+                                    "    console.log(\"✅ ID de incidencia guardado: \" + id);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "x-access-token",
+                                "value": "{{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"title\": \"Prueba Postman Final\",\n    \"description\": \"Validando corrección de scripts.\",\n    \"category_id\": 1,\n    \"department_id\": 1,\n    \"priority\": \"Media\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/incidents",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "incidents"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "4. Actualizar Incidencia (PUT)",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "x-access-token",
+                                "value": "{{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"status\": \"En Progreso\",\n    \"description\": \"Actualización exitosa.\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/incidents/{{incident_id}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "incidents",
+                                "{{incident_id}}"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "5. Eliminar Incidencia (DELETE)",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "x-access-token",
+                                "value": "{{token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/incidents/{{incident_id}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "incidents",
+                                "{{incident_id}}"
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "https://sistemas-incidencias-sirsi.onrender.com/api",
+            "type": "string"
+        },
+        {
+            "key": "token",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "incident_id",
+            "value": "",
+            "type": "string"
+        }
+    ]
+}

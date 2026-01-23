@@ -109,8 +109,47 @@ Incident.findById = (id, result) => {
 
 // Actualizar Incidencia por ID
 Incident.updateById = (id, incident, result) => {
-    const query = "UPDATE incidents SET status = ?, priority = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?";
-    const params = [incident.status, incident.priority, id];
+    let fields = [];
+    let params = [];
+
+    // Construir query dinámica basada en los campos que NO sean undefined
+    if (incident.title !== undefined) { 
+        fields.push("title = ?"); 
+        params.push(incident.title); 
+    }
+    if (incident.description !== undefined) { 
+        fields.push("description = ?"); 
+        params.push(incident.description); 
+    }
+    if (incident.status !== undefined) { 
+        fields.push("status = ?"); 
+        params.push(incident.status); 
+    }
+    if (incident.priority !== undefined) { 
+        fields.push("priority = ?"); 
+        params.push(incident.priority); 
+    }
+    if (incident.category_id !== undefined) { 
+        fields.push("category_id = ?"); 
+        params.push(incident.category_id); 
+    }
+    if (incident.department_id !== undefined) { 
+        fields.push("department_id = ?"); 
+        params.push(incident.department_id); 
+    }
+
+    // Si no hay campos para actualizar, retornar error o éxito vacío
+    if (fields.length === 0) {
+        console.log("No fields to update");
+        result(null, { id: id, message: "No data to update" });
+        return;
+    }
+
+    // Agregar fecha de actualización automática
+    fields.push("updated_at = CURRENT_TIMESTAMP");
+
+    const query = `UPDATE incidents SET ${fields.join(', ')} WHERE id = ?`;
+    params.push(id);
 
     sql.query(query, params, (err, res) => {
         if (err) {

@@ -33,6 +33,28 @@ api.interceptors.response.use(
         return response;
     },
     (error) => {
+        // DETECCIÓN OFFLINE 📶
+        // Si es error de red (sin respuesta) y estamos guardando datos (POST/PUT/DELETE)
+        if (!error.response && error.code !== 'ERR_CANCELLED') {
+            const safeMethods = ['get', 'head', 'options'];
+            const method = error.config.method ? error.config.method.toLowerCase() : 'get';
+
+            if (!safeMethods.includes(method)) {
+                // Es una escritura fallida por red -> Guardar en Cola
+                import('./SyncService').then(module => {
+                    module.default.addToQueue(error.config);
+                });
+
+                // Retornamos una "Promesa Falsa" para que la UI crea que funcionó (UI Optimista)
+                // O al menos para que no muestre error rojo feo.
+                return Promise.resolve({
+                    data: { success: true, offline: true, message: 'Guardado localmente' },
+                    status: 200,
+                    statusText: 'Offline OK'
+                });
+            }
+        }
+
         // Si el error es 401 (No autorizado) o 403 (Prohibido)
         if (error.response && (error.response.status === 401 || error.response.status === 403)) {
             // Verificar si el mensaje indica token inválido o expirado
