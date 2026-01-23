@@ -102,7 +102,7 @@ const handleLogin = async () => {
     
     // Check for Network Error (often due to SSL cert block)
     if (!err.response) {
-        errorMsg = 'Error de conexión con el Servidor. \n\nPosible causa: Certificado de seguridad del Backend bloqueado. \n\nSolución: Abra https://localhost:3000 en otra pestaña y acepte el riesgo.';
+        errorMsg = 'No hay conexión con el Servidor.\n\nEl backend en Render puede estarse reiniciando. Espere 1 minuto y reintente.';
     } else if (err.response.data && err.response.data.message) {
         // Server returned a specific error
         errorMsg = err.response.data.message;
