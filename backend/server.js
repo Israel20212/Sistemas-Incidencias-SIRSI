@@ -14,6 +14,9 @@ dotenv.config();
 const app = express();
 const port = process.env.PORT || 3000; // Render asigna un puerto dinámico
 
+// 0. CORS (Lo primero es permitir la entrada)
+app.use(cors());
+
 // 1. Cabeceras de Seguridad
 app.use(helmet());
 
@@ -25,9 +28,7 @@ const limiter = rateLimit({
 });
 app.use(limiter);
 
-// 3. CORS Estricto (Configurado para Producción)
-// Permitimos acceso desde cualquier lugar para asegurar que Netlify conecte sin problemas.
-app.use(cors());
+// 3. CORS (Movido al inicio)
 
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
