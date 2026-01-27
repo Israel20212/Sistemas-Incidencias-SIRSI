@@ -24,5 +24,6 @@ module.exports = function (app) {
     };
 
     app.get("/api/reports/excel", [verifyToken, isAdminOrSuperUser], controller.exportExcel);
+    app.get("/api/reports/csv", [verifyToken, isAdminOrSuperUser], controller.exportExcel); // Legacy/Fallback Support
     app.get("/api/reports/pdf", [verifyToken, isAdminOrSuperUser], controller.exportPDF);
 };
