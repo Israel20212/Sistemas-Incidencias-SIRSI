@@ -12,14 +12,14 @@ exports.success = (res, data, message = "Operación exitosa", statusCode = 200) 
 };
 
 exports.error = (res, message = "Ocurrió un error", statusCode = 500, errorDetails = null) => {
-    // En producción, podrías querer ocultar errorDetails
     const response = {
         success: false,
         message: message,
         data: null
     };
 
-    if (errorDetails) {
+    // Solo mostrar detalles técnicos si NO estamos en producción
+    if (errorDetails && process.env.NODE_ENV !== 'production') {
         response.error_debug = errorDetails.message || errorDetails;
     }
 

@@ -52,6 +52,21 @@ require('./routes/report.routes')(app);       // Rutas de Reportes (CSV/PDF)
 require('./routes/maintenance.routes')(app);  // Rutas de Mantenimiento (Reset)
 require('./routes/audit.routes')(app);        // Rutas de Auditoría (Logs)
 
+// 4. Manejo de Errores Global (Debe ir al final)
+const errorHandler = require('./middleware/errorHandler');
+
+// Middleware para rutas no encontradas (404)
+app.use((req, res, next) => {
+    res.status(404).json({
+        success: false,
+        message: "Ruta no encontrada. Verifique la URL.",
+        data: null
+    });
+});
+
+// Middleware Global de Errores
+app.use(errorHandler);
+
 // Iniciar el Servidor
 // En Render (Producción), usamos HTTP normal porque Render se encarga del HTTPS por fuera.
 // En Local, intentamos usar nuestros certificados si existen.

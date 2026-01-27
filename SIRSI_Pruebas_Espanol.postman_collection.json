@@ -148,7 +148,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\n    \"status\": \"En Progreso\",\n    \"description\": \"Actualización exitosa.\"\n}",
+                            "raw": "{\n    \"status\": \"En Atencion\",\n    \"description\": \"Actualización exitosa.\"\n}",
                             "options": {
                                 "raw": {
                                     "language": "json"

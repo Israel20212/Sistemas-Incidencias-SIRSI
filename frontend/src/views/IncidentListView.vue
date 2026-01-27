@@ -63,6 +63,7 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue'
 import api from '../services/api'
+import Swal from 'sweetalert2';
 import IncidentTable from '../components/IncidentTable.vue'
 
 const incidents = ref([])
@@ -137,11 +138,11 @@ const pageTitle = computed(() => {
 
 const downloadCSV = async () => {
     try {
-        const response = await api.get('/reports/csv', { responseType: 'blob' });
+        const response = await api.get('/reports/excel', { responseType: 'blob' });
         const url = window.URL.createObjectURL(new Blob([response.data]));
         const link = document.createElement('a');
         link.href = url;
-        link.setAttribute('download', 'reporte_incidencias.csv');
+        link.setAttribute('download', 'reporte_incidencias.xlsx');
         document.body.appendChild(link);
         link.click();
     } catch (error) {

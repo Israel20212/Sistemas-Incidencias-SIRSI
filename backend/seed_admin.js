@@ -9,8 +9,8 @@ const passwordHash = bcrypt.hashSync("123456", 8);
 // Insertar o Actualizar SuperUsuario
 const query = `
     INSERT INTO users (id, name, email, password, role, department_id) 
-    VALUES (999, 'Super Admin', 'admin@sirsi.com', ?, 'superuser', 1)
-    ON DUPLICATE KEY UPDATE password = ?, role = 'superuser';
+    VALUES (999, 'Super Admin', 'admin@sirsi.com', ?, 'admin', 1)
+    ON DUPLICATE KEY UPDATE password = ?, role = 'admin';
 `;
 
 sql.query(query, [passwordHash, passwordHash], (err, res) => {

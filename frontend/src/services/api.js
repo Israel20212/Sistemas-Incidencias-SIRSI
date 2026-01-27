@@ -1,8 +1,13 @@
 import axios from 'axios';
 
-// Crear instancia de Axios con configuración base
+// Detectar automáticamente el entorno
+const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+
 const api = axios.create({
-    baseURL: 'https://sistemas-incidencias-sirsi.onrender.com/api', // Servidor en Producción (Render)
+    // Si estamos en localhost, usa el backend local. Si no, usa el de Render.
+    baseURL: isLocal
+        ? 'https://localhost:3000/api'
+        : 'https://sistemas-incidencias-sirsi.onrender.com/api',
     headers: {
         'Content-Type': 'application/json' // Formato de datos estándar
     }

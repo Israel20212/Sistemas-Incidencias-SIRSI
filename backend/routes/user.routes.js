@@ -4,8 +4,8 @@ module.exports = app => {
 
     var router = require("express").Router();
 
-    // Todas las rutas requieren token y ser SuperUser
-    router.use([authJwt.verifyToken, authJwt.isSuperUser]);
+    // Todas las rutas requieren token y ser Admin o SuperUser
+    router.use([authJwt.verifyToken, authJwt.isAdmin]);
 
     // Crear un nuevo usuario
     router.post("/", users.create);

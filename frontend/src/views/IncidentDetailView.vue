@@ -52,7 +52,7 @@
           </div>
 
           <!-- Update Status Form -->
-          <div v-if="userRole === 'admin'" class="card status-card">
+          <div v-if="userRole === 'admin' || userRole === 'superuser'" class="card status-card">
             <h2 class="card-title">Actualizar Estado</h2>
             <form @submit.prevent="updateStatus">
                 <div class="form-group">

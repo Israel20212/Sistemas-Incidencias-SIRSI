@@ -1,5 +1,6 @@
 const sql = require("../config/db.js");
 const PDFDocument = require('pdfkit');
+const ExcelJS = require('exceljs');
 
 // Helper para obtener incidencias con detalles (para exportar)
 const getIncidentsForReport = (callback) => {
@@ -16,24 +17,61 @@ const getIncidentsForReport = (callback) => {
     sql.query(query, (err, data) => callback(err, data));
 };
 
-exports.exportCSV = (req, res) => {
-    getIncidentsForReport((err, incidents) => {
+exports.exportExcel = (req, res) => {
+    getIncidentsForReport(async (err, incidents) => {
         if (err) return res.status(500).send({ message: "Error obteniendo datos." });
 
-        let csv = "ID,Titulo,Descripcion,Estado,Prioridad,Usuario,Email,Area,Categoria,Fecha\n";
+        // Crear Libro y Hoja
+        const workbook = new ExcelJS.Workbook();
+        const worksheet = workbook.addWorksheet('Incidencias');
 
+        // Definir Columnas
+        worksheet.columns = [
+            { header: 'ID', key: 'id', width: 10 },
+            { header: 'Título', key: 'title', width: 30 },
+            { header: 'Descripción', key: 'description', width: 50 },
+            { header: 'Estado', key: 'status', width: 15 },
+            { header: 'Prioridad', key: 'priority', width: 15 },
+            { header: 'Usuario', key: 'user_name', width: 25 },
+            { header: 'Email', key: 'user_email', width: 30 },
+            { header: 'Área', key: 'department_name', width: 20 },
+            { header: 'Categoría', key: 'category_name', width: 20 },
+            { header: 'Fecha', key: 'created_at', width: 15 },
+        ];
+
+        // Estilo Header (Negrita y borde)
+        worksheet.getRow(1).font = { bold: true };
+        worksheet.getRow(1).commit();
+
+        // Agregar Filas
         incidents.forEach(i => {
-            const date = new Date(i.created_at).toLocaleDateString();
-            // Escapar comillas dobles y manejar comas en campos de texto
-            const desc = i.description ? `"${i.description.replace(/"/g, '""')}"` : "";
-            const title = i.title ? `"${i.title.replace(/"/g, '""')}"` : "";
-
-            csv += `${i.id},${title},${desc},${i.status},${i.priority},"${i.user_name}","${i.user_email}",${i.department_name || ''},${i.category_name || ''},${date}\n`;
+            worksheet.addRow({
+                id: i.id,
+                title: i.title,
+                description: i.description,
+                status: i.status,
+                priority: i.priority,
+                user_name: i.user_name,
+                user_email: i.user_email,
+                department_name: i.department_name,
+                category_name: i.category_name,
+                created_at: new Date(i.created_at).toLocaleDateString()
+            });
         });
 
-        res.header('Content-Type', 'text/csv');
-        res.header('Content-Disposition', 'attachment; filename="reporte_incidencias.csv"');
-        res.send(csv);
+        // Configurar Respuesta
+        res.setHeader(
+            "Content-Type",
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        );
+        res.setHeader(
+            "Content-Disposition",
+            "attachment; filename=" + "reporte_incidencias.xlsx"
+        );
+
+        // Escribir a la respuesta
+        await workbook.xlsx.write(res);
+        res.end();
     });
 };
 

@@ -8,16 +8,19 @@ dotenv.config({ path: path.resolve(__dirname, '../.env') });
 // Create a connection pool
 const pool = mysql.createPool({
     host: process.env.DB_HOST || "localhost",
-    port: process.env.DB_PORT || 3306, // Importante para Aiven (usa puertos altos)
+    port: process.env.DB_PORT || 3306,
     user: process.env.DB_USER || "root",
     password: process.env.DB_PASSWORD || "",
     database: process.env.DB_NAME || "sirsi_db",
-    ssl: {
-        rejectUnauthorized: false // Necesario para Aiven y conexiones cifradas
-    },
+    // SSL configuration: Only enable if explicitly set (Cloud DBs) or default to false for local.
+    ssl: process.env.DB_SSL === 'true' ? {
+        rejectUnauthorized: false
+    } : undefined,
     waitForConnections: true,
     connectionLimit: 10,
-    queueLimit: 0
+    queueLimit: 0,
+    enableKeepAlive: true,
+    keepAliveInitialDelay: 0
 });
 
 console.log(`Intentando conectar a DB en: ${process.env.DB_HOST || "localhost"}`);
