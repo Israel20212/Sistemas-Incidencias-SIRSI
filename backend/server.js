@@ -12,7 +12,8 @@ const path = require('path');
 dotenv.config();
 
 const app = express();
-const port = process.env.PORT || 3000; // Render asigna un puerto dinámico
+app.set('trust proxy', 1); // Necesario para que express-rate-limit funcione detrás del proxy de Render
+const port = process.env.PORT || 3000;
 
 // 0. CORS (Lo primero es permitir la entrada)
 app.use(cors());
